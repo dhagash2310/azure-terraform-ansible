@@ -1,0 +1,59 @@
+---
+- name: Install applications on Windows Server
+  hosts: windows
+  gather_facts: yes
+  
+  tasks:
+    - name: Install IIS
+      ansible.windows.win_feature:
+        name: Web-Server
+        state: present
+        include_management_tools: yes
+      register: iis_install
+    
+    - name: Install .NET Framework 4.8
+      ansible.windows.win_feature:
+        name: NET-Framework-45-Core
+        state: present
+    
+    - name: Create website directory
+      ansible.windows.win_file:
+        path: C:\inetpub\wwwroot\testapp
+        state: directory
+    
+    - name: Create sample HTML page
+      ansible.windows.win_copy:
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>Ansible Deployed</title>
+          </head>
+          <body>
+              <h1>Hello from Ansible!</h1>
+              <p>This page was deployed using Ansible automation.</p>
+              <p>Server: {{ ansible_hostname }}</p>
+              <p>IP: {{ ansible_ip_addresses[0] }}</p>
+          </body>
+          </html>
+        dest: C:\inetpub\wwwroot\testapp\index.html
+    
+    - name: Install Git for Windows
+      ansible.windows.win_chocolatey:
+        name: git
+        state: present
+    
+    - name: Install VS Code
+      ansible.windows.win_chocolatey:
+        name: vscode
+        state: present
+    
+    - name: Install Chrome
+      ansible.windows.win_chocolatey:
+        name: googlechrome
+        state: present
+    
+    - name: Reboot if IIS was installed
+      ansible.windows.win_reboot:
+        msg: "Rebooting after IIS installation"
+      when: iis_install is changed

@@ -1,0 +1,32 @@
+---
+# Windows-specific variables
+
+# Chocolatey packages to install
+chocolatey_packages:
+  - git
+  - 7zip
+  - notepadplusplus
+  - googlechrome
+  - vscode
+
+# Windows features to enable
+windows_features:
+  - name: Web-Server
+    state: present
+  - name: Web-Asp-Net45
+    state: present
+  - name: NET-Framework-45-Core
+    state: present
+
+# Firewall rules
+firewall_rules:
+  - name: Allow HTTP
+    port: 80
+    protocol: TCP
+    direction: Inbound
+    action: Allow
+  - name: Allow HTTPS
+    port: 443
+    protocol: TCP
+    direction: Inbound
+    action: Allow

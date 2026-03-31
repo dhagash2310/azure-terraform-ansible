@@ -1,0 +1,31 @@
+---
+- name: Test Ansible connectivity to Windows VM
+  hosts: windows
+  gather_facts: no
+  
+  tasks:
+    - name: Ping Windows host
+      ansible.windows.win_ping:
+      register: ping_result
+    
+    - name: Display ping result
+      ansible.builtin.debug:
+        msg: "Ping successful! Windows host is reachable."
+      when: ping_result is succeeded
+    
+    - name: Get hostname
+      ansible.windows.win_command: hostname
+      register: hostname_result
+    
+    - name: Display hostname
+      ansible.builtin.debug:
+        var: hostname_result.stdout
+    
+    - name: Get Windows version
+      ansible.windows.win_shell: |
+        (Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion").ProductName
+      register: win_version
+    
+    - name: Display Windows version
+      ansible.builtin.debug:
+        var: win_version.stdout_lines

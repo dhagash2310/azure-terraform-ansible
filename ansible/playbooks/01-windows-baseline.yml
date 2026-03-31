@@ -1,0 +1,38 @@
+---
+- name: Configure Windows baseline settings
+  hosts: windows
+  gather_facts: yes
+  
+  tasks:
+    - name: Set timezone to Eastern
+      community.windows.win_timezone:
+        timezone: "Eastern Standard Time"
+    
+    - name: Disable Windows Firewall (for testing only)
+      ansible.windows.win_shell: |
+        Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
+      when: false  # Change to true to disable firewall
+    
+    - name: Install Chocolatey
+      ansible.windows.win_chocolatey:
+        name: chocolatey
+        state: present
+    
+    - name: Install common applications via Chocolatey
+      ansible.windows.win_chocolatey:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ chocolatey_packages }}"
+    
+    - name: Enable Windows Features
+      ansible.windows.win_feature:
+        name: "{{ item.name }}"
+        state: "{{ item.state }}"
+      loop: "{{ windows_features }}"
+      register: feature_result
+    
+    - name: Reboot if required
+      ansible.windows.win_reboot:
+        msg: "Rebooting after Windows Feature installation"
+        pre_reboot_delay: 10
+      when: feature_result is changed

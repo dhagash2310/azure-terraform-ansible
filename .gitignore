@@ -1,0 +1,65 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Ansible
+*.retry
+ansible/inventory.ini
+!ansible/inventory.ini.example
+ansible/host_vars/*
+!ansible/host_vars/.gitkeep
+*.log
+
+# Secrets
+secrets/
+*.pem
+*.key
+*.crt
+id_rsa*
+*.ppk
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+
+# Logs
+*.log
+logs/
+
+# Backup files
+*.bak
+*.backup
+
+# Sensitive data
+config.local.yml
+secrets.yml
+credentials.json

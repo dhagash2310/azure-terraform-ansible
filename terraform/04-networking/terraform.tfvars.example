@@ -1,0 +1,20 @@
+# COPY TO terraform.tfvars AND UPDATE
+
+subscription_id = "YOUR_SUBSCRIPTION_ID"
+tenant_id       = "YOUR_TENANT_ID"
+location        = "canadacentral"
+
+# Set to true after deploying Domain Controllers
+use_custom_dns = false
+
+custom_dns_servers = [
+  "10.100.16.10",  # Domain Controller 1
+  "10.100.16.11"   # Domain Controller 2
+]
+
+tags = {
+  ManagedBy   = "Terraform"
+  Environment = "Production"
+  Project     = "Azure-Landing-Zones"
+  Company     = "YOUR_COMPANY"
+}
