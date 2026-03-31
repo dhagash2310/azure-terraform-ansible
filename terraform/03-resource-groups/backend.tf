@@ -1,12 +1,10 @@
-# Backend configuration for Terraform state
-# This stores the state file in Azure Storage Account for team collaboration and state locking
-
+# Backend configuration for AAD Security Groups state
 terraform {
   backend "azurerm" {
     resource_group_name  = "rg-terraform-state"
-    storage_account_name = "sttfstatedsl"
+    storage_account_name = "Your-Storage-Name"
     container_name       = "tfstate"
-    key                  = "resource-groups.tfstate"
-    use_azuread_auth     = true  # Use Azure AD authentication instead of access keys
+    key                  = "Your Key"
+    use_azuread_auth     = true
   }
 }
