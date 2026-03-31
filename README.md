@@ -54,8 +54,8 @@ DSL (Root)
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/azure-terraform-ansible-infrastructure.git
-cd azure-terraform-ansible-infrastructure
+git clone https://github.com/dhagash2310/azure-terraform-ansible.git
+cd azure-terraform-ansible
 ```
 
 ### 2. Configure Azure Authentication
